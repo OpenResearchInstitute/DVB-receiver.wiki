@@ -1,7 +1,7 @@
 ## A GPU Coding Strategy
 _from G4GUO_
 
-Parallelism
+### Parallelism
 
 DVB-S2, the standard we are implementing, has been designed for the substantial parallel processing powers of ASIC (Application Specific Integrated Circuits), FPGA (Field Programmable Gate Arrays), and GPUs (Graphical Processing Units).  In G4GUO's opinion, GPUs don't have as steep a learning curve as FPGAs, so this was the path he selected for research and development. 
 
