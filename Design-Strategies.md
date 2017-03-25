@@ -1,3 +1,5 @@
+**Several sections follow containing Design Strategies from various team members. Haven't yet figured out how to make a proper table of contents.**
+
 ## A GPU Coding Strategy
 _from G4GUO_
 
