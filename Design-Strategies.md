@@ -27,3 +27,13 @@ He anticipates using Ron's GNURadio stuff to generate test files for the decoder
 A central problem is how to fit functions into the memory model of the GPU in order to keep all the threads fully occupied. This requires a combination of LDPC decoding, parallel thinking and NVIDIA GPU programming. Specific challenges include how to cope with the final XOR of the parity bit for each block as that makes every bit in the whole thing dependent on every other bit. When a sub block of the code meets a condition where all its parity check equation are correct it can be marked as finished and the decoder can then move on to the next sub block. 
 
 There is a paper on how to fit the LDPC decoder into an FPGA. It was written by the people that developed the DVB-S2 FEC code. This paper documents a technique of breaking the 64800 bit block into sub blocks for GPU decoding.
+
+## A Reference Design
+_from Jan Shiefer_
+
+### Purpose
+Jan is working on a reference design in order to better understand LDPC. 
+
+> I am putting together a little toy LDPC decoder (without any regards to performance), to understand how it works.
+
+This will be a big step forward in teaching LDPC, as easily-accessible implementations seem to be thin on the ground.
