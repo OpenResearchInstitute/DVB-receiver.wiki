@@ -1,5 +1,3 @@
-**Several sections follow containing Design Strategies from various team members. Haven't yet figured out how to make a proper table of contents.**
-
 ## A GPU Coding Strategy
 _from G4GUO_
 
@@ -33,13 +31,3 @@ There is a paper on how to fit the LDPC decoder into an FPGA. It was written by 
 Partitioning the Design
 
 As with RFNoC (RF Network on a Chip, see https://www.ettus.com/sdr-software/detail/rf-network-on-chip), the split between processor and co-processor is critical. In this particular implementation, the work is divided between the CPU (Central Processing Unit, usually a general purpose host machine) and GPU. Transferring data to and from the graphics card slows things down. Managing this data shipment makes or breaks processor/co-processor designs. G4GUO moved some of the BCH (Bose-Chaudhuri-Hocquenghem) decoder software from the CPU to the GPU simply to reduce memory moves across the PCIe bus. Learn more about BCH codes, which are one of the two concatenated codes in DVB-S2, here: https://en.wikipedia.org/wiki/BCH_code
-
-## A Reference Design
-_from Jan Shiefer_
-
-### Purpose
-Jan is working on a reference design in order to better understand LDPC. 
-
-> I am putting together a little toy LDPC decoder (without any regards to performance), to understand how it works.
-
-This will be a big step forward in teaching LDPC, as easily-accessible implementations seem to be thin on the ground.
