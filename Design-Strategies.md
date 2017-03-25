@@ -18,6 +18,12 @@ How you organize your code makes a lot of difference as to how fast it runs on a
 G4GUO says that 
 > even making slight changes to the code seems to greatly effect the time it takes. The profiler is very good at telling you about memory access conflicts, cache usage, register usage, and uS per kernel call. In fact it tells you a huge amount of information about what the GPU is doing.
 
+### Taking Advantage of Parallelism
+
 He may leave all the baseband frame decoding to someone else and just concentrate on the modem parts.
  
-He anticipates using Ron's GNURadio stuff to generate test files for the decoder at various points, but expects that it will be some months in the future. 
+He anticipates using Ron's GNURadio stuff to generate test files for the decoder at various points, but expects that it will be some months in the future.
+
+A central problem is how to fit functions into the memory model of the GPU in order to keep all the threads fully occupied. This requires a combination of LDPC decoding, parallel thinking and NVIDIA GPU programming. Specific challenges include how to cope with the final XOR of the parity bit for each block as that makes every bit in the whole thing dependent on every other bit. When a sub block of the code meets a condition where all its parity check equation are correct it can be marked as finished and the decoder can then move on to the next sub block. 
+
+There is a paper on how to fit the LDPC decoder into an FPGA. It was written by the people that developed the DVB-S2 FEC code. This paper documents a technique of breaking the 64800 bit block into sub blocks for GPU decoding.
