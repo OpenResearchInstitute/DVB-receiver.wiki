@@ -18,11 +18,6 @@ How you organize your code makes a lot of difference as to how fast it runs on a
 G4GUO says that 
 > even making slight changes to the code seems to greatly effect the time it takes. The profiler is very good at telling you about memory access conflicts, cache usage, register usage, and uS per kernel call. In fact it tells you a huge amount of information about what the GPU is doing.
 
-[9:30]  
-Probably the next thing I will do is have a good read of the implementation guide.
-
-[9:31]  
-I may leave all the BB frame decoding to someone else and just concentrate on the modem parts.
-
-[9:32]  
-It will probably be useful to use Ron's GNURadio stuff to generate test files I can feed into my decoder at various points but that will be many months away.
+He may leave all the baseband frame decoding to someone else and just concentrate on the modem parts.
+ 
+He anticipates using Ron's GNURadio stuff to generate test files for the decoder at various points, but expects that it will be some months in the future. 
