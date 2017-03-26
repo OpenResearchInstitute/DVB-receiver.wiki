@@ -1,5 +1,5 @@
 ## A Reference Design
-_from Jan Shiefer_
+_from Jan Schiefer_
 
 ### Purpose
 Jan is working on a reference design in order to better understand LDPC. 
