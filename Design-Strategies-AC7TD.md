@@ -1,4 +1,4 @@
-## Towards a reference Design
+## Towards a Reference Design
 _from Jan Schiefer, ac7td, @jschiefer_
 
 ### Purpose
