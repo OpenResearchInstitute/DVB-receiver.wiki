@@ -1,11 +1,14 @@
 ## LDPC Introductory Material
 
-This is a fairly easy to understand description of the principals of LDPC codes and their decoding circuit.ucsd.edu/~yhk/ece154c-spr15/ErrorCorrectionIII.pdf
+This is a fairly easy to understand description of the principals of LDPC codes and their decoding: http://circuit.ucsd.edu/~yhk/ece154c-spr15/ErrorCorrectionIII.pdf
 
 ## High Throughput Low Latency LDPC Decoding on GPU for SDR Systems
 
 As far as real time is concerned it should be possible.
 http://www.ece.rice.edu/~gw2/pdf/globalsip2013_ldpc_gpu.pdf
+
+## FPGA implementations
+An interesting bachelor's thesis on implementing a flexible LDPC decoder in VHDL. http://sigpromu.org/reports/Document833.pdf
 
 ## Square Root Kalman Filtering For High-Speed Data Received Over Fading Dispersive HF Channels
 
