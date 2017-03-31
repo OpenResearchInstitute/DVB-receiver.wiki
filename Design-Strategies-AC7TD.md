@@ -32,7 +32,7 @@ Here are some non-requirements:
  
 So let's get started.  
 
-[[images/qpskTestDataGen.psk]]
+[[images/qpskTestDataGen.png]]
 
 [to be continued]
 
