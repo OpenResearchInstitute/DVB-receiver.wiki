@@ -32,7 +32,44 @@ Here are some non-requirements:
  
 So let's get started.  
 
-[[images/qpskTestDataGen.png]]
+### Creating test data
+
+The next thing we will need is some test data that we can use to experiment with decoding. Reasonably current versions
+of GNU Radio (>= 3.7.7, I believe) include DVB-S2 support, courtesy of @drmpeg (find source code for these blocks
+[here](https://github.com/drmpeg/gr-dvbs2)). Anyway, the encoder that comes with this code has been well tested
+and can serve us as a reference encoder, so this is a great place to start. There is an example DVB-S2 transmit
+flowgraph included in the the file `examples/dtv/dvbs2_tx.grc` of your GNU radio installation. It reads an example
+data file (transport stream), which you can download from [here](http://www.w6rz.net/adv16apsk910.ts) (and if you want
+to know what it contains, you can play it with VLC!). 
+
+#### A naïve first attempt
+
+The flowgraph from `dvbs2_tx.grc` is designed to play out the encoded video stream through some real hardware, 
+a USRP for example. This isn't really what we are trying to do, so instead, let's lop off the end of the transmitter
+chain after the LDPC encoder, and write the resulting output to a file. We'll end up with something that looks
+like this (code is [here](https://github.com/phase4ground/DVB-receiver/blob/master/ac7tdReferenceDesign/dvbs2_tx_ldpc.grc)):
+
+[[images/naiveTestDataGen.png]]
+
+This looks imple enough: The transport stream has some BB headers added, gets interleaved, the BCH coding is added and the result is run through the LDPC encoder. What comes out of the LDPC encoder is written to a file. 
+
+Running this flow graph yields a somewhat surprising result: The original 221 MB of transport stream results in 2 GB worth of encoded data! Why is this? It turns out that the gnuradio data stream gets expanded by the BBHeader block to use a whole byte to represent a single bit. This is responsible for most of the growth in file size. The rest is caused by the addition of headers, BCH checksums, and of course the LDPC parity bits. 
+ 
+Using a whole byte to represent a single bit is a nice implementation convenience, and for the purpose of the investigation, we are going to stick with this approach, as it makes the resulting code a lot simpler.  And did I mention before that performance doesn't matter just yet? 
+
+But is this the right thing to do? Turns out, it is not! While one might think that the bits are all that we need,
+that is only half the battle. LDPC decoding is a soft-decision decoder, which means that it needs more than just 
+bits on its input. With each bit (or group of bits, depending on the type of modulation), the decoder also expects 
+an initial estimate of the reliability of each bit. Intuitively this makes sense: If something in the receiver can
+tell me that bit 59 is *absolutely totally guaranteed* to be a 0, but it isn't *quite* so sure about bits 72-79, shouldn't the 
+decoder make use of this information to inform its decoding? Turns out, this is exactly what a soft-decision 
+decoder does, which is why they typically perform better than their hard-decision counterparts.
+
+How is this reliability estimate delivered to the decoder? Typically as an LLR (log-likelihood ratio), but don't 
+worry about that just yet, we'll get there.
+
+So what does that mean for our test data? Well, in addition to providing the bits, we should also provide some measure
+of error, in order to evaluate what it takes to decode in the presence of errors.
 
 [to be continued]
 
