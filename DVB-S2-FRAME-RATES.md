@@ -8,7 +8,7 @@ P4B is planning on using VCM (variable coding and modulation). This means that w
 
 ### SYMBOL RATE
 
-In DVB-S2 the symbol rate is always a constant. Receivers have to track the frequency and symbol alignment. This usually requires course acquisition, fine acquisition, and then tracking with every symbol. Once the receiver has acquired the symbol stream, it searches for the PLHEADER's SOF or start of frame pattern which gives it frame alignment. 
+In DVB-S2 the symbol rate is always a constant. Receivers have to track the frequency and symbol alignment. This usually requires course acquisition, fine acquisition, and then tracking with every symbol. Once the receiver has acquired the symbol stream, it searches for the PLHEADER's SOF or start of frame pattern which gives it frame alignment. Continuous back to back frames are always transmitted. If there is nothing to send, a dummy frame is sent instead. The dummy frame consist only of pilot symbols. The dummy frame has it's own modcode so that the receiver will know how long it is. 
 
 ### PLHEADER
 
