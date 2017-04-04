@@ -30,6 +30,22 @@ At the output of the demodulator proper, a "mapper" function translates a single
 
 ##Frame Organization
 
+Frames are organized into 90 symbol slots. Since each symbol carries 2, 3, 4 or 5 bits, there are 180, 270, 360, 450 slots bits in a slot. Each of these is evenly divisible by the number of frame size in FEC bits. So there are 90, 60, 45, or 36 slots in a short frame. Since long frames 4 times as large, the number of slots in these frames are 4 times larger. 
+
+If there are no pilot blocks, a short frame may range from 36 to 90 slots of 90 symbols each, i.e. 3240 to 8100 symbols. At the 8Msymbol rate planned for 4B, a short non-pilot frame is thus roughly 1 to 2.5ms long. This is a frame rate of roughly 400 to 1000 frames per second.
+
+##Pilot Symbols
+Even for a short frame 8100 symbols, this is a relatively long time to maintain precise timing synchronization, especially for when the C/N ratio at the receiver is low. Maintaining synchronization and symbol alignment is easier when so-called pilot blocks are inserted periodically. Since the data in the pilot block is known, the receiver can adjust it's timing and symbol alignment to the pilot block. The receiver may also use block oriented techniques that use the information from two successive pilot blocks to extrapolate the timing between the blocks. 
+
+In DVB-S2 pilot blocks consists of 36 symbols of carrier. The presence of the pilot blocks in a particular frame are indicated in the PLHEADER. Pilots can be inserted or not on a frame by frame basis. When pilots are present, they are inserted after every 16 slots unless the next slot if the PLHEADER of the next frame (which serves the same purpose as a pilot). Pilots add about 2.5% overhead. 
+
+##FEC bits
+Each frame carries DATA and two layers of FEC coding. DVB-S2 uses a systematic code. This means that the original data bits are always transmitted and the FEC bits are additional bits. These FEC bits are used to correct the data bits that may have been altered during transmission. 
+
+The two FEC codes are called inner and output codes. The transmitter applies the outer code first which DVB-S2 is a BCH code. 
+
+
+
 .....more to follow soon!
 
 
