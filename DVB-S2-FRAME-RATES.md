@@ -9,7 +9,7 @@ P4B is planning on using VCM (variable coding and modulation). This means that w
 ### SYMBOL RATE
 
 In DVB-S2 the symbol rate is always a constant. A symbol in DVB-S2 carries 2 to 5 bits. Receivers have to track the carrier frequency and locate and maintain the symbol alignment. This usually requires course acquisition of frequency, fine acquisition of frequency, and then the tracking of frequency and phase with every symbol. 
-Once the receiver has acquired the symbol stream, it searches for a 90 symbol block called the PLHEADER. The PLHEADER contains a special start of frame pattern PLHEADER's SOF or start of frame pattern which gives it frame alignment. Continuous back to back frames are always transmitted. If there is nothing to send, a dummy frame is sent instead. The dummy frame consist only of pilot symbols. The dummy frame has it's own modcode so that the receiver will know how long it is. 
+Once the receiver has acquired the symbol stream, it searches for a 90 symbol block called the PLHEADER. The PLHEADER contains a special start of frame pattern called the SOF or start of frame pattern which gives it frame alignment. Continuous back to back frames are always transmitted. If there is nothing to send, a dummy frame is sent instead. The dummy frame consist only of pilot symbols. The dummy frame has it's own MODCOD so that the receiver will know how long it is. 
 
 ### PLHEADER
 
@@ -26,11 +26,11 @@ Currently, the maximum bandwidth envisioned for the satellites is 10MHz with a m
 ### DEMODULATOR
 
 The demodulator takes the incoming digitized ADC samples, applies various filtering, finds the frequency and symbol alignment, and demodulates the symbols to an IQ constellation. All of this is typically done using a fixed sampling rate and all digital processing. The recovered signal constellation for a symbol may have 4, 8, 16, or 32 points depending on the modcod. 
-At the output of the demodulator proper, a "mapper" function translates a single constellation point to 2, 3, 4, or 6 bits, again depending on the modcod. These bits are described NOT by a one but zero. Rather, they are transformed to an LLR (discussed further in another article) that encodes the probability that each individual bit encoded in the symbol is a one or a zero. These LLR's are then fed to the FEC decoder. 
+At the output of the demodulator proper, a "mapper" function translates a single constellation point to 2, 3, 4, or 5 bits, again depending on the modcod. These bits are NOT described by a simple one or zero. Rather, they are transformed to an LLR (discussed further in another article) that encodes the probability that each individual bit encoded in the symbol is a one or a zero. These LLR's are then fed to the FEC decoder. This is process is called soft decision decoding. It allows the forward error correction to utilize more information about the signal, basically how reliably it is a one or a zero. This is particularly important at very low symbol to noise ratios where the noise and the signal are approximately equal. 
 
 ## Frame Organization
 
-Frames are organized into 90 symbol slots. Since each symbol carries 2, 3, 4 or 5 bits, there are 180, 270, 360, 450 slots bits in a slot. Each of these is evenly divisible by the number of frame size in FEC bits. So there are 90, 60, 45, or 36 slots in a short frame. Since long frames 4 times as large, the number of slots in these frames are 4 times larger. 
+Frames are organized into groups of 90 symbol that are called slots. Since each symbol carries 2, 3, 4 or 5 bits, there are 180, 270, 360, 450 slots bits in a slot. Each of these is evenly divisible by the number of frame size in FEC bits. So there are 90, 60, 45, or 36 slots in a short frame. Since long frames 4 times as large, the number of slots in these frames are 4 times larger. 
 
 If there are no pilot blocks, a short frame may range from 36 to 90 slots of 90 symbols each, i.e. 3240 to 8100 symbols. At the 8Msymbol rate planned for 4B, a short non-pilot frame is thus roughly 1 to 2.5ms long. This is a frame rate of roughly 400 to 1000 frames per second.
 
