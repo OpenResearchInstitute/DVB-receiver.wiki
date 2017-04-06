@@ -83,7 +83,7 @@ The simplest modulation in DVB-S2 is QPSK, in which each constellation point rep
 [DVB-S2 Standard](http://www.etsi.org/deliver/etsi_en/302300_302399/30230701/01.04.01_60/en_30230701v010401p.pdf)
 defines the bit mapping into the QPSK constellation in section 5.4.1., which we can easily translate to
 the symbols table of a GNU radio `Chunks to Symbols` symbol-mapping block. As for the errors I promised earlier, the 
-satellite downlink channel is typically an AWGN channel (Additional Gaussian White Noise), so let's add some noise: 
+satellite downlink channel is typically an AWGN channel (Additional White Gaussian Noise), so let's add some noise: 
 A `Fast Noise Source` block with the noise configured as Gaussian is added to the QPSK symbols, and voilà, we have
 a noisy signal. The flowgraph is [here](https://github.com/phase4ground/DVB-receiver/blob/master/ac7tdReferenceDesign/qpsk_testdata.grc), 
 and below is an image of the flowgraph and a snapshot of the resulting signal:
