@@ -51,11 +51,17 @@ like this (code is [here](https://github.com/phase4ground/DVB-receiver/blob/mast
 
 [[images/naiveTestDataGen.png]]
 
-This looks imple enough: The transport stream has some BB headers added, gets interleaved, the BCH coding is added and the result is run through the LDPC encoder. What comes out of the LDPC encoder is written to a file. 
+This looks simple enough: The transport stream has some BB headers added, gets interleaved, the BCH coding is added 
+and the result is run through the LDPC encoder. What comes out of the LDPC encoder is written to a file. 
 
-Running this flow graph yields a somewhat surprising result: The original 221 MB of transport stream results in 2 GB worth of encoded data! Why is this? It turns out that the gnuradio data stream gets expanded by the BBHeader block to use a whole byte to represent a single bit. This is responsible for most of the growth in file size. The rest is caused by the addition of headers, BCH checksums, and of course the LDPC parity bits. 
+Running this flow graph yields a somewhat surprising result: The original 221 MB of transport stream results in 2 
+GB worth of encoded data! Why is this? It turns out that the gnuradio data stream gets expanded by the BBHeader 
+block to use a whole byte to represent a single bit. This is responsible for most of the growth in file size. 
+The rest is caused by the addition of headers, BCH checksums, and of course the LDPC parity bits. 
  
-Using a whole byte to represent a single bit is a nice implementation convenience, and for the purpose of the investigation, we are going to stick with this approach, as it makes the resulting code a lot simpler.  And did I mention before that performance doesn't matter just yet? 
+Using a whole byte to represent a single bit is a nice implementation convenience, and for the purpose of the 
+investigation, we are going to stick with this approach, as it makes the resulting code a lot simpler.  
+And did I mention before that performance doesn't matter just yet? 
 
 But is this the right thing to do? Turns out, it is not! While one might think that the bits are all that we need,
 that is only half the battle. LDPC decoding is a soft-decision decoder, which means that it needs more than just 
@@ -70,6 +76,28 @@ worry about that just yet, we'll get there.
 
 So what does that mean for our test data? Well, in addition to providing the bits, we should also provide some measure
 of error, in order to evaluate what it takes to decode in the presence of errors.
+
+#### Let's add some error
+
+The simplest modulation in DVB-S2 is QPSK, in which each constellation point represents two bits. The 
+[DVB-S2 Standard](http://www.etsi.org/deliver/etsi_en/302300_302399/30230701/01.04.01_60/en_30230701v010401p.pdf)
+defines the bit mapping into the QPSK constellation in section 5.4.1., which we can easily translate to
+the symbols table of a GNU radio `Chunks to Symbols` symbol-mapping block. As for the errors I promised earlier, the 
+satellite downlink channel is typically an AWGN channel (Additional Gaussian White Noise), so let's add some noise: 
+A `Fast Noise Source` block with the noise configured as Gaussian is added to the QPSK symbols, and voilà, we have
+a noisy signal. The flowgraph is [here](https://github.com/phase4ground/DVB-receiver/blob/master/ac7tdReferenceDesign/qpsk_testdata.grc), 
+and below is an image of the flowgraph and a snapshot of the resulting signal:
+
+[[images/qpskTestDataGen.png]]
+
+This example shows a very modest amount of error, which should make life pretty easy for our LDPC decoder. Let's start
+simple and progress to the more interesting cases over time.
+
+This is the point where we will switch from GNU Radio flowgraphs to code, and deepen our understanding with an example 
+implementation of an LDPC decoder. The output of our GNU Radio graph is written to an output file, so we will need to 
+figure out how to read this. The file format is a sequence of complex numbers, which we will slurp into our code
+and attempt to decode.
+
 
 [to be continued]
 
