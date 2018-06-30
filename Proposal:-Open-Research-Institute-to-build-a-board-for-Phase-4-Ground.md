@@ -53,7 +53,7 @@ also the
 Supposedly the ultra96 complies with the 
 [96Boards Consumer Edition Specification](https://github.com/96boards/documentation/blob/master/Specifications/96Boards-CE-Specification.pdf),
 but I would take that with a grain of salt. The most notable difference is that the HS connector on 
-the ultra96 is 1.2 V I/O standard, whether the specification requires 1.8 V. Not really sure how useful
+the ultra96 is 1.2 V I/O standard, whereas the specification requires 1.8 V. Not really sure how useful
 this is, also the recommendations for Mezzanine boards are rather loose.
 
 There are 2 major I/O connectors on the Ultra96: The HS connector and the LS connector (J7). I went through
