@@ -9,7 +9,7 @@ likely to be much more difficult, though, given that it would be a wideband RF d
 than just connecting some moderate speed digital signals. 
 
 Throughout this document, we will use the AD-FMCOMMS2-EBZ board as an example. The AD-FMCOMMS3-EBZ 
-and AD-FMCOMMS4-EBZ have identical external pinout, so a solution for one of them should work for 
+and AD-FMCOMMS4-EBZ have identical external pin-out, so a solution for one of them should work for 
 any. We will refer to the boards generically as "FMCOMMS board". The AD-FMCOMMS2-EBZ board is 
 described in more detail [here](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms2-ebz). 
  
@@ -29,16 +29,16 @@ Parallella is a very similar design conceptually, and may be valuable to study.
 The standard for FMC is described [here](https://www.samtec.com/standards/vita/fmc). Note that it is not
 necessary to implement the complete FMC standard, but only the subset required to support the FMCOMMS board. 
 
-The pinout of the FMC connector can be found [on sheet 3 of the FMCOMMS schematic](https://wiki.analog.com/_media/resources/eval/user-guides/ad-fmcomms2-ebz/fmcomms2_reve.pdf#page=3).
+The pin-out of the FMC connector can be found [on sheet 3 of the FMCOMMS schematic](https://wiki.analog.com/_media/resources/eval/user-guides/ad-fmcomms2-ebz/fmcomms2_reve.pdf#page=3).
 The AD9361 chip can be operated either with a single-ended or a differential interface, both for ADC and DAC.
 As detailed [in the data sheet](http://www.analog.com/media/en/technical-documentation/data-sheets/AD9361.pdf),
 there are:
 * 6 differential or 12 single-ended inputs for the receiver ADCs
 * 4 differential outputs for the transmitter DACs
 * SPI for control of the device
-* Miscellanous control and clock lines.
+* Miscellaneous control and clock lines.
 
-We need to understand the tradeoffs between implementing a single-ended interface or a differential interface
+We need to understand the trade-offs between implementing a single-ended interface or a differential interface
 for the chip. Differential is most likely to be preferred from a performance point of view, if it
 can indeed be implemented.
 
@@ -189,8 +189,9 @@ LS Connector|Signal name|Bank|Zynq pin|Partner|Bank / Pair|Clock|Notes
 ## Dealing with LVDS in HP Banks
 
 A fundamental difficulty here is that the FMCOMMS board expects mostly 1.8 V LVDS signals, 
-which we cannot provide on the HS connector! One potential solution to this problem could
-be to use signals from the LS connctor for transmit to the FMCOMMS board, and use a trick
+which we cannot provide on the HS connector, as we are connected to a bank with 1.2 V VCCO! 
+One potential solution to this problem could
+be to use signals from the LS connector for transmit to the FMCOMMS board, and use a trick
 to interface 1.2 V differential receivers on the HS connector to receive data from the 
 FMCOMMS board, which, according to Xilinx, is possible in certain circumstances. 
 
