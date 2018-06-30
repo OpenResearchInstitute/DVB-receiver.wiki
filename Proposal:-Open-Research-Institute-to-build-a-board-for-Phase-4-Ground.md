@@ -16,8 +16,7 @@ described in more detail [here](https://wiki.analog.com/resources/eval/user-guid
 The proposed board is a mezzanine according to the 
 [96Boards standard](https://github.com/96boards/mezzanine-community/blob/master/CONTRIBUTE.md). 
 The function of the board is basically to add an FMC port to the 
-[Ultra96 development board]
-(https://www.avnet.com/opasdata/d120001/medias/docus/187/AES-ULTRA96-G_2018-03-19.pdf)
+[Ultra96 development board](https://www.avnet.com/opasdata/d120001/medias/docus/187/AES-ULTRA96-G_2018-03-19.pdf)
 Initial discussions with 96Boards indicated that as yet, no one else is working on this and that 
 our effort would be welcome and appreciated. 
 
