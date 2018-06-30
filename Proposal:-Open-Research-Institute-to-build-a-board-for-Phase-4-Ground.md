@@ -186,7 +186,7 @@ LS Connector|Signal name|Bank|Zynq pin|Partner|Bank / Pair|Clock|Notes
 39|GND|n/a|||||
 40|GND|n/a|||||
 
-## Dealing with differential pairs in HP banks
+## Dealing with LVDS in HP Banks
 
 A fundamental difficulty here is that the FMCOMMS board expects mostly 1.8 V LVDS signals, 
 which we cannot provide on the HS connector! One potential solution to this problem could
