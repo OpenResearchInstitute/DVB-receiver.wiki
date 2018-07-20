@@ -1,6 +1,6 @@
 These are some very raw notes on how to add a bitbake recipe to Petalinux to enable gnuradio. Please flesh out and improve!
 
-* We are going to add a new Yocto layer to Petalinux, which will tell Yocto how to build gnuradio. Luckily for us, Philip Balister has defined such a layer for us that we can use. 
+* We are going to add a new Yocto layer to Petalinux, which will tell Yocto how to build gnuradio. Luckily for us,  @balister has defined such a layer already, which we can use. 
 * Change directory to `<proj_root>/project-spec`. 
 * Run `git clone https://github.com/balister/meta-sdr.git`. (FIXME: if the `<project_root>` itself lives in git, this should be a git submodule). This will download the code for the gnuradio layer.
 * Change into the `meta-sdr` directory that was just cloned.
