@@ -14,7 +14,7 @@ These are some very raw notes on how to add a bitbake recipe to Petalinux to ena
 `IMAGE_INSTALL_append = " gnuradio"`. Note the leading whitespace, which is significant.
 * Run `petalinux-config -c rootfs`
 * Select user packages -> gnuradio (NEW)
-* Run `petalinux-build`
+* Run `petalinux-build`. This is going to take a while.
 * Once the build finishes, re-deploy the root file system, which now should contain a build of gnuradio.
 
 For detailed instructions from Xilinx on how to customize the Petalinux rootfs, see 
