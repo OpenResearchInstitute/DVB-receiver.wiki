@@ -1,3 +1,5 @@
+***Please note:* There is now a new project [PlusUltra](https://github.com/phase4ground/PlusUltra), which is a ready-to-build version of the BSP code and gnuradio. Consider trying that instead.**
+
 These are some very raw notes on how to add a bitbake recipe to Petalinux to enable gnuradio. Please flesh out and improve!
 
 * We are going to add a new Yocto layer to Petalinux, which will tell Yocto how to build gnuradio. Luckily for us,  @balister has defined such a layer already, which we can use. 
