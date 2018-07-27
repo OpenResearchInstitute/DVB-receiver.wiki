@@ -197,6 +197,7 @@ FMCOMMS board, which, according to Xilinx, is possible in certain circumstances.
 
 This is definitely where more research is required. I have found some links in Xilinx documentation
 that give advice on using LVDS in an HP bank:
+* Answer Record for interfacing LVDS to 1.2 V HP banks: https://www.xilinx.com/support/answers/66786.html
 * Flowchart for LVDS in HP bank: https://www.xilinx.com/support/answers/40191.html 
 * LVDS in a High Performance bank: https://www.xilinx.com/support/answers/41408.html 
 * Forum thread: https://forums.xilinx.com/t5/7-Series-FPGAs/LVDS-input-using-incorrect-Vcco/td-p/764003 
