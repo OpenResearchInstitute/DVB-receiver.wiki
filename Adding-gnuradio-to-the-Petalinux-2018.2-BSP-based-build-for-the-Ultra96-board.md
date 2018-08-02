@@ -1,10 +1,10 @@
 ***Please note:* There is now a new project [PlusUltra](https://github.com/phase4ground/PlusUltra), which is a ready-to-build version of the BSP code and gnuradio. Consider trying that instead.**
 
-These are some very raw notes on how to add a bitbake recipe to Petalinux to enable gnuradio. Please flesh out and improve!
+These are some notes on how to add a bitbake recipe to Petalinux to enable gnuradio. Feel free to improve this document!
 
-* We are going to add a new Yocto layer to Petalinux, which will tell Yocto how to build gnuradio. Luckily for us,  @balister has defined such a layer already, which we can use. 
+* We are going to add a new Yocto layer to Petalinux, which will tell Yocto how to build gnuradio, and many of its dependencies. Luckily for us,  @balister [has defined such a layer already](https://github.com/balister/meta-sdr/tree/rocko), which we will use. 
 * Change directory to `<proj_root>/project-spec`. 
-* Run `git submodule add -b rocko https://github.com/balister/meta-sdr.git`. This will download the code for the gnuradio layer into a submodule and switches to the "rocko" branch, which refers to the version of Yocto used by Petalinux 2018.2. 
+* Run `git submodule add -b rocko https://github.com/balister/meta-sdr.git`. This will download the code for the gnuradio layer into a submodule and switch to the "rocko" branch. Rocko is the version of Yocto used by Petalinux 2018.2. 
 * Run `petalinux-config`
 * Select "Yocto settings -> User Layers ->"
 * Add the setting `${proot}/project-spec/meta-sdr`
