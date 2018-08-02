@@ -4,9 +4,7 @@ These are some very raw notes on how to add a bitbake recipe to Petalinux to ena
 
 * We are going to add a new Yocto layer to Petalinux, which will tell Yocto how to build gnuradio. Luckily for us,  @balister has defined such a layer already, which we can use. 
 * Change directory to `<proj_root>/project-spec`. 
-* Run `git clone https://github.com/balister/meta-sdr.git`. (FIXME: if the `<project_root>` itself lives in git, this should be a git submodule). This will download the code for the gnuradio layer.
-* Change into the `meta-sdr` directory that was just cloned.
-* The meta-sdr repository contains a number of branches for the different versions of Yocto. Hence, we need to make sure we select the right branch that matches the version used by PetaLinux, which is called "rocko". Hence we switch to the rocko branch by running `git checkout rocko`
+* Run `git submodule add -b rocko https://github.com/balister/meta-sdr.git`. This will download the code for the gnuradio layer into a submodule and switches to the "rocko" branch, which refers to the version of Yocto used by Petalinux 2018.2. 
 * Run `petalinux-config`
 * Select "Yocto settings -> User Layers ->"
 * Add the setting `${proot}/project-spec/meta-sdr`
